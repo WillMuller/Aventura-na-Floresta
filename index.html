@@ -176,6 +176,11 @@
       }
       .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
       @media (prefers-reduced-motion:reduce){ .novo-recorde{ animation:none; } .toast{ transition:none; } }
+      .conquistas{ background:rgba(6,32,20,.72); border:2px solid rgba(255,212,59,.55); border-radius:16px; padding:8px 12px 10px; max-width:520px; }
+      .conquistas h3{ margin:0 0 6px; font-family:"Baloo 2",sans-serif; font-size:16px; color:var(--gold); }
+      .conquistas .grade{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+      .conquista{ font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.10); color:#d3f9d8; }
+      .conquista.bloqueada{ opacity:.45; filter:grayscale(1); }
     </style>
   </head>
   <body>
@@ -202,6 +207,7 @@
           <h1>🌿 Aventura na<br /><span class="gold">Floresta</span></h1>
           <p>Corra, pule e balance nos cipós com o explorador Téo! São <b style="color:#fff">3 mundos e 9 fases</b> cheios de moedas, tesouros escondidos e bichos bravos.</p>
           <div class="recorde-chip" id="chipRecorde">🏆 Recorde: 0 pontos</div>
+          <div class="conquistas" id="painelConquistas" aria-label="Suas conquistas"></div>
           <div class="btn-row">
             <button class="btn gold" id="btnJogar">▶ Jogar</button>
             <button class="btn" id="btnFases">🗺️ Escolher fase</button>
@@ -227,6 +233,7 @@
             <li><b>Plataformas de madeira clara</b> caem depois que você pisa — não fique parado!</li>
             <li><b>Segredos:</b> baús escondidos atrás das folhas valem 500 pontos. Explore cada cantinho!</li>
             <li><b>Bandeiras</b> são pontos de retorno: se cair, você volta até ela.</li>
+            <li><b>🏅 Conquistas:</b> complete fases, junte moedas e ache baús para desbloquear as 6 medalhas do menu. Elas ficam salvas neste aparelho!</li>
           </ul>
           <button class="btn ghost" id="btnVoltarComo">← Voltar</button>
         </div>
@@ -1272,6 +1279,7 @@
       $("hudVidas").innerHTML = coracoes;
       $("hudMoedas").textContent = G.moedasTotal;
       $("hudPontos").textContent = G.pontos;
+      verificarConquistas();
     }
     function atualizarHUDTempo(){ $("hudTempo").textContent = formatarTempo(G.tempo); }
     var toastTimer = null;
@@ -1308,6 +1316,10 @@
       AudioFX.vitoria();
       explodir(P.x + P.w/2, P.y, "#ffd43b", 22);
       var proximo = G.nivel + 1;
+      desbloquearConquista("primeira-fase");
+      if (proximo >= 3) desbloquearConquista("alem-da-mata");
+      if (proximo >= LEVELS.length) desbloquearConquista("grande-tesouro");
+      verificarConquistas();
       if (proximo < LEVELS.length){
         save.desbloqueado = Math.max(save.desbloqueado, proximo + 1);
         salvar();
@@ -1356,6 +1368,50 @@
     }
     function atualizarChipRecorde(){
       $("chipRecorde").textContent = "🏆 Recorde: " + save.recorde + " pontos";
+      renderConquistas();
+    }
+
+    /* ================= CONQUISTAS ================= */
+    var CONQUISTAS = [
+      { id:"primeira-fase",  icone:"🗺️", nome:"Primeira trilha",    dica:"Complete a sua primeira fase" },
+      { id:"bolso-cheio",    icone:"🪙", nome:"Bolso cheio",        dica:"Junte 25 moedas numa aventura" },
+      { id:"olho-de-aguia",  icone:"🤫", nome:"Olho de águia",      dica:"Encontre 1 baú secreto" },
+      { id:"alem-da-mata",   icone:"🌅", nome:"Além da mata",       dica:"Chegue ao Mundo 2" },
+      { id:"explorador",     icone:"⭐", nome:"Explorador lendário", dica:"Faça 3.000 pontos numa aventura" },
+      { id:"grande-tesouro", icone:"👑", nome:"Grande Tesouro",     dica:"Vença as 9 fases e ache o tesouro" }
+    ];
+    var conquistasSalvas = {};
+    try { conquistasSalvas = JSON.parse(localStorage.getItem("floresta_conquistas") || "{}") || {}; } catch(e){ conquistasSalvas = {}; }
+    function renderConquistas(){
+      var box = $("painelConquistas");
+      if (!box) return;
+      var total = 0, html = "";
+      CONQUISTAS.forEach(function(c){
+        var tem = !!conquistasSalvas[c.id];
+        if (tem) total++;
+        html += '<span class="conquista' + (tem ? "" : " bloqueada") + '" title="' + c.dica + '">' +
+                (tem ? c.icone : "🔒") + " " + c.nome + "</span>";
+      });
+      box.innerHTML = "<h3>🏅 Conquistas " + total + "/" + CONQUISTAS.length + "</h3>" +
+                      '<div class="grade">' + html + "</div>";
+    }
+    function desbloquearConquista(id){
+      if (conquistasSalvas[id]) return;
+      conquistasSalvas[id] = 1;
+      try { localStorage.setItem("floresta_conquistas", JSON.stringify(conquistasSalvas)); } catch(e){}
+      renderConquistas();
+      for (var i=0;i<CONQUISTAS.length;i++){
+        if (CONQUISTAS[i].id === id){
+          mostrarToast("🏅 Conquista desbloqueada: " + CONQUISTAS[i].icone + " " + CONQUISTAS[i].nome + "!");
+          break;
+        }
+      }
+    }
+    function verificarConquistas(){
+      if (typeof G === "undefined") return;
+      if (G.moedasTotal >= 25) desbloquearConquista("bolso-cheio");
+      if (G.segredosTotal >= 1) desbloquearConquista("olho-de-aguia");
+      if (G.pontos >= 3000) desbloquearConquista("explorador");
     }
     function montarListaFases(){
       var box = $("listaFases");
