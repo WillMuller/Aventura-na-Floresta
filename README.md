@@ -2,6 +2,8 @@
 
 Jogo de plataforma: o explorador Téo atravessa a floresta, coleta tesouros e desvia de perigos.
 
+[![Jogar agora](https://img.shields.io/badge/▶_Jogar_agora-GitHub_Pages-2ea44f?style=for-the-badge)](https://willmuller.github.io/Aventura-na-Floresta/)
+
 ## O que tem
 
 - **3 mundos e 9 fases**, com baús secretos e bandeiras de retorno.
@@ -18,9 +20,18 @@ Jogo de plataforma: o explorador Téo atravessa a floresta, coleta tesouros e de
 
 Colete moedas e gemas, abra os baús secretos e chegue à bandeira no fim de cada fase.
 
+## Dicas rápidas
+
+- Não fique parado nas plataformas que caem: atravesse rápido.
+- Procure os baús secretos fora do caminho principal para coletar mais tesouros.
+- Pegue corações quando estiver com poucas vidas e chegue à bandeira no fim de cada fase.
+- Seu progresso e recorde ficam salvos para continuar depois.
+
 ## Jogar
 
-Abra o arquivo `index.html` no navegador, ou jogue direto pelo link do projeto.
+▶ **Jogue online:** https://willmuller.github.io/Aventura-na-Floresta/
+
+Ou abra o arquivo `index.html` no navegador.
 
 ## Tecnologias
 
