@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Jogo de plataforma: o explorador Téo atravessa 3 mundos e 9 fases da floresta, coleta tesouros e desvia de perigos." />
     <link rel="icon" href="data:," />
     <title>Aventura na Floresta</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -181,7 +182,8 @@
       .conquistas .grade{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
       .conquista{ font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.10); color:#d3f9d8; }
       .conquista.bloqueada{ opacity:.45; filter:grayscale(1); }
-    </style>
+      button:focus-visible{outline:3px solid #ffd43b;outline-offset:2px;}
+</style>
   </head>
   <body>
     <div class="wrap">
@@ -199,7 +201,7 @@
 
       <!-- Palco -->
       <div class="stage" id="stage">
-        <canvas id="game" width="960" height="480"></canvas>
+        <canvas id="game" width="960" height="480" role="img" aria-label="Tela do jogo Aventura na Floresta"></canvas>
         <div class="toast" id="toast">✨ Segredo encontrado! +500</div>
 
         <!-- Menu principal -->
